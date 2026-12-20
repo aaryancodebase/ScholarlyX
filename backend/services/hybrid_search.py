@@ -1,8 +1,8 @@
 from services.bm25 import rank_bm25
 from services.semantic_search import rank_semantic
 
-def rank_hybrid(query,documents,lexical_weight=0.45):
-    lexical=dict(rank_bm25(query,documents)); semantic=dict(rank_semantic(query,documents))
+def rank_hybrid(query,documents,lexical_weight=0.45, *, semantic_scores=None):
+    lexical=dict(rank_bm25(query,documents)); semantic=dict(rank_semantic(query,documents) if semantic_scores is None else semantic_scores)
     if not documents: return []
     def norm(scores):
         if not scores: return {}

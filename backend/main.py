@@ -7,6 +7,7 @@ from sqlalchemy.exc import SQLAlchemyError
 
 from core.database import engine
 from models import Paper, Author, SearchQuery, paper_authors
+from services.snapshot import HOSTED, Snapshot
 from api.search import router as search_router
 from api.papers import router as papers_router
 from api.analytics import router as analytics_router
@@ -41,6 +42,10 @@ def health():
         with engine.connect() as conn:
             for table in (Paper, Author, SearchQuery, paper_authors):
                 conn.execute(select(table).limit(0)).close()
+            if HOSTED:
+                from services.minilm import REV
+                if conn.scalar(select(Snapshot.model).where(Snapshot.id == 1)) != REV:
+                    raise HTTPException(503, "Build the hosted index first.")
             seeded = conn.execute(select(Paper.id).limit(1)).first() is not None
     except SQLAlchemyError:
         raise HTTPException(503, "Database or schema unavailable.") from None
