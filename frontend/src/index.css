@@ -12,3 +12,29 @@
 @keyframes pulse{50%{opacity:.25}}
 @media(max-width:1100px){.main-content{padding:0 25px}.sidebar{width:220px}.main-content{margin-left:220px}.stats-grid{grid-template-columns:repeat(2,1fr)}.charts-grid{grid-template-columns:1fr}}
 @media(max-width:760px){.sidebar{position:relative;width:100%;height:auto;padding:13px 15px}.brand{padding:0 4px 12px}.sidebar nav{display:flex;overflow-x:auto}.nav-link{white-space:nowrap;padding:9px}.sidebar nav .nav-link span{font-size:11px}.side-label,.sidebar-bottom{display:none}.main-content{margin:0;padding:0 15px}.topbar{min-height:95px}.top-actions .system-pill,.top-actions .icon-button{display:none}.welcome-banner{padding:25px}.banner-art{display:none}.welcome-banner h2{font-size:29px}.stats-grid{grid-template-columns:1fr 1fr;gap:8px}.stat-card{padding:13px;min-height:115px}.charts-grid,.analytics-grid,.admin-grid,.search-layout{grid-template-columns:1fr}.search-hero{padding:22px 13px}.search-form{height:auto;flex-wrap:wrap;padding:10px}.search-form input{min-height:35px}.search-form .primary-btn{width:100%}.method-chip{min-width:95px}.paper-footer{align-items:flex-start;flex-direction:column}.analytics-intro{align-items:flex-start;gap:15px;flex-direction:column}.footer{gap:8px;flex-direction:column}.topbar h1{font-size:21px}}
+
+/* Keep every subject and its count together above the bar, including on small screens. */
+.subject-bars {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 9px;
+  min-height: 225px;
+  margin: 17px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.subject-bars li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 12px;
+  align-items: baseline;
+  color: #c6d0e1;
+  font-size: 12px;
+  line-height: 16px;
+  overflow-wrap: anywhere;
+}
+.subject-bars strong { color: #edf3fb; font-variant-numeric: tabular-nums; }
+.subject-bars li > div { grid-column: 1 / -1; background: #233043; }
+.subject-bars li div { height: 5px; border-radius: 5px; }
+.subject-bars li > div > div { background: #35c6b2; }
