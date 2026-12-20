@@ -26,8 +26,10 @@ def search(payload:SearchRequest,db:Session=Depends(get_db)):
         elif payload.method=="bm25": ranked=rank_bm25(query,docs)
         elif payload.method=="semantic": ranked=rank_semantic(payload.query,[f"{p.title or ''}. {p.abstract or ''}" for p in papers])
         else: ranked=rank_hybrid(query,docs)
-    except Exception as exc:
-        raise HTTPException(status_code=422,detail=f"Search failed: {exc}")
+    except ValueError:
+        raise HTTPException(422, "Check the query and search operators.") from None
+    except Exception:
+        raise HTTPException(503, "Search service temporarily unavailable.") from None
     results=[]
     for idx,score in ranked[:payload.limit]:
         p=papers[idx]

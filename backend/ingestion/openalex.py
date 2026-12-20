@@ -18,7 +18,7 @@ def fetch_papers(limit=100):
     if API_KEY:params["api_key"]=API_KEY
     with requests.Session() as session:
         while len(collected)<limit:
-            response=session.get(BASE_URL,params=params,headers={"User-Agent":"ResearchLens/2.0 academic project"},timeout=45)
+            response=session.get(BASE_URL,params=params,headers={"User-Agent":"ScholarlyX/2.0 academic project"},timeout=45)
             response.raise_for_status();payload=response.json()
             for item in payload.get("results",[]):
                 abstract=reconstruct_abstract(item.get("abstract_inverted_index"))

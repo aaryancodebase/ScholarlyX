@@ -14,7 +14,7 @@ It combines multiple retrieval algorithms with machine learning and natural lang
 - TF-IDF and Cosine Similarity
 - BM25 Ranking
 - Semantic Search
-- Hybrid Search using Reciprocal Rank Fusion
+- Hybrid search using normalized BM25 and semantic scores (45% and 55%)
 
 ### Text Analytics
 - Text Preprocessing
@@ -37,11 +37,11 @@ It combines multiple retrieval algorithms with machine learning and natural lang
 | Frontend | React, Vite, Tailwind CSS |
 | Backend | Python, FastAPI |
 | Database | PostgreSQL |
-| Text Processing | NLTK, spaCy |
+| Text Processing | NLTK, scikit-learn |
 | Machine Learning | Scikit-learn |
 | Semantic Search | Sentence Transformers |
-| Vector Search | FAISS |
-| Topic Modelling | Gensim |
+| Vector Search | NumPy cosine similarity |
+| Topic Modelling | scikit-learn |
 
 ## Project Structure
 
@@ -117,6 +117,7 @@ Initialize the database and start the backend:
 
 ```bash
 python init_db.py
+python -m ingestion.importer
 python -m uvicorn main:app --reload
 ```
 
@@ -151,6 +152,10 @@ Open the local URL provided by Vite, normally:
 ```text
 http://localhost:5173
 ```
+
+## Deployment preparation
+
+See [the deployment checklist](docs/demo-runbook.md).
 
 ## Project Status
 
